@@ -24,3 +24,21 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.neu {
+   box-shadow:
+    inset 10px 10px 20px rgba(0, 0, 0, 0.14),
+    inset -10px -10px 20px rgba(255, 255, 255, 0.9),
+    
+    /* 2️⃣ Very subtle outer separation */
+    0 6px 14px rgba(0, 0, 0, 0.08);
+
+  /* 3️⃣ Crisp edge */
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.neu-sm {
+  box-shadow:
+    inset 4px 4px 8px rgba(0, 0, 0, 0.18),
+    inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+}
