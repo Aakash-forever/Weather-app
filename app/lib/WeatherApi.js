@@ -16,7 +16,6 @@ export async function getCoordinates(city) {
   });
 
   const url = `${GEO_BASE_URL}?${params.toString()}`;
-  console.log("📍 Geocoding URL:", url);
 
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch location");
@@ -44,14 +43,13 @@ export async function fetchWeather(lat, lon) {
     latitude: lat,
     longitude: lon,
     current_weather: "true",
-    hourly: "temperature_2m,wind_speed_10m",
+    hourly: "temperature_2m,wind_speed_10m,weathercode",
     daily: "temperature_2m_max,temperature_2m_min",
     forecast_days: "7",
     timezone: "auto",
   });
 
   const url = `${WEATHER_BASE_URL}?${params.toString()}`;
-  console.log("🌦 Weather URL:", url);
 
   const res = await fetch(url);
   if (!res.ok) throw new Error("Failed to fetch weather");

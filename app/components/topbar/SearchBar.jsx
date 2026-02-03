@@ -20,10 +20,11 @@ export default function SearchBar({ onSearch }) {
     <div
       className="
         flex flex-1 max-w-xl items-center
-        bg-[#f0f0f0] neu
+        neu
         rounded-full
         px-2
       "
+      style={{ background: "var(--surface)" }}
     >
       <input
         type="text"

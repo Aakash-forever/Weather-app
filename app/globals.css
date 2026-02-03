@@ -1,8 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f4ef;
+  --foreground: #1b1b1b;
+  --surface: #f5f5f5;
+  --surface-muted: #ededed;
+  --neu-shadow: rgba(0, 0, 0, 0.14);
+  --neu-highlight: rgba(255, 255, 255, 0.9);
+  --neu-border: rgba(255, 255, 255, 0.35);
+}
+
+.theme-dark {
+  --background: #0e0f13;
+  --foreground: #f1f1f1;
+  --surface: #1a1d24;
+  --surface-muted: #242a35;
+  --neu-shadow: rgba(0, 0, 0, 0.55);
+  --neu-highlight: rgba(255, 255, 255, 0.06);
+  --neu-border: rgba(255, 255, 255, 0.08);
+}
+
+.theme-light {
+  --background: #f6f4ef;
+  --foreground: #1b1b1b;
+  --surface: #f5f5f5;
+  --surface-muted: #ededed;
+  --neu-shadow: rgba(0, 0, 0, 0.14);
+  --neu-highlight: rgba(255, 255, 255, 0.9);
+  --neu-border: rgba(255, 255, 255, 0.35);
 }
 
 @theme inline {
@@ -12,33 +37,88 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .neu {
    box-shadow:
-    inset 10px 10px 20px rgba(0, 0, 0, 0.14),
-    inset -10px -10px 20px rgba(255, 255, 255, 0.9),
-    
-    0 6px 14px rgba(0, 0, 0, 0.08);
+    inset 10px 10px 20px var(--neu-shadow),
+    inset -10px -10px 20px var(--neu-highlight),
+    0 10px 24px color-mix(in srgb, var(--neu-shadow) 60%, transparent),
+    0 4px 10px color-mix(in srgb, var(--neu-highlight) 30%, transparent);
 
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  border: 1px solid var(--neu-border);
 }
 
 .neu-sm {
   box-shadow:
-    inset 4px 4px 8px rgba(0, 0, 0, 0.18),
-    inset -4px -4px 8px rgba(255, 255, 255, 0.95);
+    inset 4px 4px 8px var(--neu-shadow),
+    inset -4px -4px 8px var(--neu-highlight),
+    0 3px 6px color-mix(in srgb, var(--neu-shadow) 50%, transparent);
+}
+
+@keyframes floatSoft {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes pulseSoft {
+  0% { text-shadow: 0 0 0 color-mix(in srgb, var(--neu-highlight) 30%, transparent); }
+  50% { text-shadow: 0 0 14px color-mix(in srgb, var(--neu-highlight) 70%, transparent); }
+  100% { text-shadow: 0 0 0 color-mix(in srgb, var(--neu-highlight) 30%, transparent); }
+}
+
+.float-soft {
+  animation: floatSoft 5s ease-in-out infinite;
+}
+
+.pulse-soft {
+  animation: pulseSoft 3s ease-in-out infinite;
+}
+
+@keyframes driftSoft {
+  0% { transform: translateX(0px); }
+  50% { transform: translateX(12px); }
+  100% { transform: translateX(0px); }
+}
+
+@keyframes bobSoft {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes fallSoft {
+  0% { transform: translateY(-6px); opacity: 0.8; }
+  50% { transform: translateY(6px); opacity: 1; }
+  100% { transform: translateY(-6px); opacity: 0.8; }
+}
+
+@keyframes twinkleSoft {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.drift-soft { animation: driftSoft 6s ease-in-out infinite; }
+.bob-soft { animation: bobSoft 4s ease-in-out infinite; }
+.fall-soft { animation: fallSoft 2.8s ease-in-out infinite; }
+.twinkle-soft { animation: twinkleSoft 3.2s ease-in-out infinite; }
+.delay-200 { animation-delay: 0.2s; }
+.spin-slow { animation: rotate 12s linear infinite; }
+
+@keyframes rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.anim-emoji {
+  display: inline-block;
+  will-change: transform, opacity;
 }
 
 .hide-scrollbar {

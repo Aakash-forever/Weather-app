@@ -7,44 +7,53 @@ import TopBar from "./components/topbar/TopBar";
 import MainWeather from "./components/main/MainWeather";
 import ForecastSection from "./components/forecast/ForecastSection";
 import WeatherLoader from "./components/WeatherLoader";
+import MapView from "./components/map/MapView";
 
 export default function WeatherUI() {
-  const [weather, setWeather] = useState(null);
   const [city, setCity] = useState("Delhi");
+  const [coords, setCoords] = useState(null);
+  const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  async function loadWeather(searchCity) {
+  const loadWeather = async (cityName) => {
+    setLoading(true);
+    setError(null);
+
     try {
-      setLoading(true);
-      setError(null);
-
-      const { lat, lon } = await getCoordinates(searchCity);
+      const { lat, lon } = await getCoordinates(cityName);
       const apiData = await fetchWeather(lat, lon);
-      const mapped = mapWeatherData(apiData);
 
-      setWeather(mapped);
-      setCity(searchCity);
+      setCity(cityName);
+      setCoords({ lat, lon });
+      setWeather(mapWeatherData(apiData));
     } catch (err) {
-      setError(err.message);
+      setError(err.message || "Something went wrong. Please try again.");
+      setWeather(null);
+      setCoords(null);
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   useEffect(() => {
-    loadWeather(city);
-  }, [city]);
+    loadWeather("Delhi");
+  }, []);
 
-  return  (
-<main
-  className="
-    min-h-screen w-full p-8
-    bg-[#e6e3de] 
-    text-gray-800 
-    shadow-[inset_0_0_120px_rgba(0,0,0,0.08)]
-  "
->
+  return (
+    <main
+      className="
+        min-h-screen w-full p-8
+        shadow-[inset_0_0_120px_rgba(0,0,0,0.08)]
+        transition-colors duration-200
+      "
+      style={{
+        background: `radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--surface) 40%, transparent), transparent 45%),
+                     radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--surface-muted) 40%, transparent), transparent 40%),
+                     var(--background)`,
+        color: "var(--foreground)",
+      }}
+    >
       <TopBar onSearch={loadWeather} />
 
       {loading && <WeatherLoader />}
@@ -56,10 +65,8 @@ export default function WeatherUI() {
       {!loading && weather && (
         <>
           <MainWeather city={city} current={weather.current} />
-          <ForecastSection
-            hourly={weather.hourly}
-            daily={weather.daily}
-          />
+          {coords && <MapView city={city} lat={coords.lat} lon={coords.lon} />}
+          <ForecastSection hourly={weather.hourly} daily={weather.daily} />
         </>
       )}
     </main>

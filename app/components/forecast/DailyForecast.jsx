@@ -3,8 +3,8 @@ export default function DailyForecast({ daily }) {
 
   return (
     <div
-      className="bg-[#f5f5f5] 
- rounded-3xl p-6 neu"
+      className="rounded-3xl p-6 neu"
+      style={{ background: "var(--surface)" }}
     >
       <h3 className="text-xl font-bold mb-4">5 Days Forecast</h3>
 

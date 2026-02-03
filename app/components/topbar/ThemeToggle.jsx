@@ -1,19 +1,26 @@
 "use client";
 import { Sun, Moon } from "lucide-react";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function ThemeToggle() {
+  const { isDark, toggleTheme } = useTheme();
 
   return (
     <button
+      onClick={toggleTheme}
       className="
         flex items-center gap-2
         px-4 py-2 rounded-full
-        bg-[#f0f0f0] 
         neu
-        text-gray-700
       "
+      style={{ background: "var(--surface)" }}
     >
-      {(
+      {isDark ? (
+        <>
+          <Moon size={18} />
+          <span className="text-sm font-medium">Dark</span>
+        </>
+      ) : (
         <>
           <Sun size={18} />
           <span className="text-sm font-medium">Light</span>

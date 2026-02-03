@@ -1,5 +1,3 @@
-// lib/weatherMapper.js
-
 export function mapWeatherData(apiData) {
   return {
     current: {
@@ -13,6 +11,7 @@ export function mapWeatherData(apiData) {
       time,
       temperature: apiData.hourly.temperature_2m[index],
       windSpeed: apiData.hourly.wind_speed_10m[index],
+      weatherCode: apiData.hourly.weathercode?.[index],
     })),
 
     daily: apiData.daily.time.map((date, index) => ({
