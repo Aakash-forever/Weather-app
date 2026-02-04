@@ -1,36 +1,131 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🌦️ Weather App
 
-## Getting Started
+**Weather App** is a modern, responsive weather dashboard built with **Next.js**, **React**, and **Tailwind CSS**.  
+The application provides **real-time weather data**, **hourly and 5-day forecasts**, **map integration**, and a smooth **dark/light mode** experience with a clean, modern UI.
 
-First, run the development server:
+This project is designed as a **portfolio-quality frontend application**, showcasing API integration, responsive layouts, and real-world UI patterns.
+
+---
+
+## 🚀 Live Demo
+
+> https://weather-dashboard-nextjs-eight.vercel.app/
+
+---
+
+## ✨ Features
+
+* 🌍 **City-based Weather Search**
+* 🕒 **Real-time Local Time & Date**
+* 🌡️ **Current Temperature & Weather Conditions**
+* 🌬️ **Wind Speed Information**
+* ⏳ **Hourly Weather Forecast**
+* 📅 **5-Day Weather Forecast**
+* 🗺️ **Interactive Map View (OpenStreetMap)**
+* 🌙 **Dark / ☀️ Light Mode Toggle**
+* 📱 **Fully Responsive Design**
+* ⚡ **Optimized Performance with Next.js**
+
+---
+
+## 🧑‍💻 Tech Stack
+
+| Category    | Technology                         |
+| ----------- | ---------------------------------- |
+| Framework   | Next.js (App Router)               |
+| Library     | React                              |
+| Styling    | Tailwind CSS                       |
+| Weather API| Open-Meteo API                     |
+| Geocoding  | Open-Meteo Geocoding API           |
+| Maps       | OpenStreetMap                      |
+| Icons      | Weather-based Icons                |
+| Deployment | Vercel                             |
+
+---
+
+
+
+---
+
+## 📸 Screenshots
+
+<img width="1899" height="909" src="https://github.com/user-attachments/assets/bd3fa614-174b-43ab-815d-62a22d88e4ce"/>
+<img width="1895" height="909" alt="Screenshot 2026-02-04 181850" src="https://github.com/user-attachments/assets/fa0dfc33-cb71-45ee-8af9-cbefbb60185a"/>
+<img width="1900" height="906" alt="Screenshot 2026-02-04 181505" src="https://github.com/user-attachments/assets/a0acbd99-9812-4cac-8b22-5f4b415f7536"/>
+
+---
+
+## 📡 APIs Used
+
+### 🌤️ Open-Meteo Weather API
+Used to fetch:
+- Current temperature  
+- Weather conditions  
+- Wind speed  
+- Hourly forecast  
+- Daily (5-day) forecast  
+
+### 📍 Open-Meteo Geocoding API
+Used to:
+- Convert city names into latitude & longitude  
+- Enable accurate location-based weather search  
+
+---
+
+## 🎯 Learning Outcomes
+
+This project helped strengthen skills in:
+- API integration with real-world data  
+- Handling geocoding and coordinates  
+- Component-based architecture  
+- Responsive UI with Tailwind CSS  
+- Dark / Light theme implementation  
+- Next.js App Router fundamentals  
+
+---
+
+## ⚙️ Installation & Setup
+
+Follow these steps to run the project locally:
 
 ```bash
+# Clone the repository
+git clone https://github.com/Aakash-forever/Weather-app.git
+
+# Navigate to the project directory
+cd weather-app
+
+# Install dependencies
+npm install
+
+# Start the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🤝 Contributing
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Contributions, issues, and feature requests are welcome.  
+Feel free to fork the repository and submit a pull request.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 📄 License
 
-To learn more about Next.js, take a look at the following resources:
+This project is open-source and available under the **MIT License**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 👤 Author
 
-## Deploy on Vercel
+**Aakash**  
+Frontend Developer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- GitHub: https://github.com/Aakash-forever  
+- LinkedIn: https://www.linkedin.com/in/aakash-sharma-7b6a60275/
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+⭐ If you like this project, consider giving it a **star** on GitHub!
+
+
