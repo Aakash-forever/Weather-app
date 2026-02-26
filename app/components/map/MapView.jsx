@@ -32,9 +32,8 @@ export default function MapView({ city, lat, lon }) {
         <iframe
           title={`Map of ${city}`}
           src={src}
-          className="w-full"
+          className="w-full h-[260px] sm:h-[320px]"
           style={{
-            height: "320px",
             border: "0",
             pointerEvents: interactive ? "auto" : "none",
             filter: interactive ? "none" : "grayscale(0.1)",

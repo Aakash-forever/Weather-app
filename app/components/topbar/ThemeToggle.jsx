@@ -9,7 +9,9 @@ export default function ThemeToggle() {
     <button
       onClick={toggleTheme}
       className="
-        flex items-center gap-2
+        inline-flex items-center gap-2
+        self-start sm:self-auto
+        w-auto
         px-4 py-2 rounded-full
         neu
       "

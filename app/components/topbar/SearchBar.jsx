@@ -19,7 +19,7 @@ export default function SearchBar({ onSearch }) {
   return (
     <div
       className="
-        flex flex-1 max-w-xl items-center
+        flex w-full flex-1 max-w-3xl items-center
         neu
         rounded-full
         px-2

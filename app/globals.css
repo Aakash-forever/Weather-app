@@ -1,33 +1,33 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f4ef;
-  --foreground: #1b1b1b;
-  --surface: #f5f5f5;
-  --surface-muted: #ededed;
-  --neu-shadow: rgba(0, 0, 0, 0.14);
-  --neu-highlight: rgba(255, 255, 255, 0.9);
-  --neu-border: rgba(255, 255, 255, 0.35);
+  --background: #f6f8fb;       /* clean neutral */
+  --foreground: #121826;       /* ink */
+  --surface: #ffffff;
+  --surface-muted: #e7ebf3;
+  --neu-shadow: rgba(18, 24, 38, 0.12);
+  --neu-highlight: rgba(255, 255, 255, 0.82);
+  --neu-border: #d4d9e4;
 }
 
 .theme-dark {
-  --background: #0e0f13;
-  --foreground: #f1f1f1;
-  --surface: #1a1d24;
-  --surface-muted: #242a35;
-  --neu-shadow: rgba(0, 0, 0, 0.55);
-  --neu-highlight: rgba(255, 255, 255, 0.06);
-  --neu-border: rgba(255, 255, 255, 0.08);
+  --background: #041015;       /* keep existing dark palette */
+  --foreground: #d7f5ff;
+  --surface: #0b1e26;
+  --surface-muted: #12303a;
+  --neu-shadow: rgba(0, 0, 0, 0.62);
+  --neu-highlight: rgba(255, 255, 255, 0.05);
+  --neu-border: rgba(183, 229, 237, 0.1);
 }
 
 .theme-light {
-  --background: #f6f4ef;
-  --foreground: #1b1b1b;
-  --surface: #f5f5f5;
-  --surface-muted: #ededed;
-  --neu-shadow: rgba(0, 0, 0, 0.14);
-  --neu-highlight: rgba(255, 255, 255, 0.9);
-  --neu-border: rgba(255, 255, 255, 0.35);
+  --background: #f6f8fb;
+  --foreground: #121826;
+  --surface: #ffffff;
+  --surface-muted: #e7ebf3;
+  --neu-shadow: rgba(18, 24, 38, 0.12);
+  --neu-highlight: rgba(255, 255, 255, 0.82);
+  --neu-border: #d4d9e4;
 }
 
 @theme inline {

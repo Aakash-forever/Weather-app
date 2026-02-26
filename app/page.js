@@ -43,7 +43,8 @@ export default function WeatherUI() {
   return (
     <main
       className="
-        min-h-screen w-full p-8
+        min-h-screen w-full
+        p-6 sm:p-8
         shadow-[inset_0_0_120px_rgba(0,0,0,0.08)]
         transition-colors duration-200
       "

@@ -73,7 +73,12 @@ export default function WeatherDetailsCard({ current }) {
 
   return (
     <div
-      className="lg:col-span-2 rounded-3xl p-8 neu relative overflow-hidden grid grid-cols-1 md:grid-cols-2 gap-6"
+      className="
+        lg:col-span-2 rounded-3xl
+        p-6 sm:p-8
+        neu relative overflow-hidden
+        grid grid-cols-1 md:grid-cols-2 gap-6
+      "
       style={{
         background: "var(--surface)",
         color: "var(--foreground)",
@@ -87,7 +92,7 @@ export default function WeatherDetailsCard({ current }) {
               "color-mix(in srgb, var(--background) 70%, transparent)",
           }}
         >
-          <div className="text-6xl font-bold">
+          <div className="text-5xl sm:text-6xl font-bold">
             <span className="pulse-soft">{current.temperature}°C</span>
           </div>
           <p className="text-sm mt-2">Wind: {current.windSpeed} km/h</p>
