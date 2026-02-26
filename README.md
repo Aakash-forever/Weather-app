@@ -9,7 +9,7 @@ This project is designed as a **portfolio-quality frontend application**, showca
 
 ## 🚀 Live Demo
 
-> https://weather-dashboard-nextjs-eight.vercel.app/
+>[ https://weather-dashboard-nextjs-eight.vercel.app/](https://nextjs-weather-dashboard-ashen.vercel.app/)
 
 ---
 
